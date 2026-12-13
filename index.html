@@ -59,6 +59,7 @@
   .item{padding:18px 18px 16px}
   .item h3{font-size:17px;margin-bottom:6px}
   .item p{font-size:14px;color:var(--sub)}
+  .item.wide{grid-column:1 / -1}
   .emoji{font-size:26px;display:block;margin-bottom:6px}
 
   /* 技能条 */
@@ -127,6 +128,8 @@
     <div class="chips">
       <span class="chip">🐱 品种：狸花猫</span>
       <span class="chip">📍 国际庄 · 某公立东校区</span>
+      <span class="chip">⚖️ 180 斤</span>
+      <span class="chip">💻 Ubuntu 用户</span>
       <span class="chip live" id="gradeChip">加载中…</span>
     </div>
     <div class="gradebox">
@@ -159,6 +162,21 @@
       <h3>天天玩手机</h3>
       <p>白天上课偷偷刷，晚上被窝里继续刷。手机电量见底的速度，比我的学习进度快多了。</p>
     </div>
+    <div class="card item">
+      <span class="emoji">🍔</span>
+      <h3>180 斤，胖的不行</h3>
+      <p>上两层楼梯就开始喘，体育课永远在队伍最后面。减肥计划写过三份，没有一份撑过第三天。</p>
+    </div>
+    <div class="card item">
+      <span class="emoji">💻</span>
+      <h3>爱玩电脑</h3>
+      <p>电脑系统装的是 Ubuntu，开机就是黑乎乎的终端。折腾系统一晚上，正事一件没干。</p>
+    </div>
+    <div class="card item wide">
+      <span class="emoji">🤖</span>
+      <h3>代码一行不会，全靠 AI 撑面子</h3>
+      <p>一行代码都写不出来，全靠 AI 在前面顶着。别人以为我是技术大佬，其实我只是个负责按回车的人——这个网站也是 AI 写的。</p>
+    </div>
   </div>
 
   <!-- ===== 技能点 ===== -->
@@ -169,6 +187,8 @@
     <div class="skill"><span class="name">起床速度</span><div class="track"><i class="low" style="width:12%"></i></div><span class="val">12%</span></div>
     <div class="skill"><span class="name">写作业</span><div class="track"><i class="low" style="width:8%"></i></div><span class="val">8%</span></div>
     <div class="skill"><span class="name">考试发挥</span><div class="track"><i class="low" style="width:5%"></i></div><span class="val">5%</span></div>
+    <div class="skill"><span class="name">写代码</span><div class="track"><i class="low" style="width:0%"></i></div><span class="val">0%</span></div>
+    <div class="skill"><span class="name">抱 AI 大腿</span><div class="track"><i style="width:100%"></i></div><span class="val">满级</span></div>
   </div>
 
   <!-- ===== 学年表 ===== -->
