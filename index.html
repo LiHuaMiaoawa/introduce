@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狸花猫 · 个人介绍</title>
+<meta name="description" content="一只来自国际庄的狸花猫，干啥啥不会，吃饭第一名。">
+<style>
+  :root{
+    --bg:#FFF7EC;
+    --card:#FFFFFF;
+    --ink:#3B2F2A;
+    --sub:#8A7568;
+    --line:#F0E2CF;
+    --main:#C87D4B;
+    --main-soft:#FBE7D3;
+    --accent:#F2A65A;
+    --green:#6BA368;
+    --shadow:0 10px 30px rgba(120,80,40,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(circle at 12% 10%, #FFE9CC 0, transparent 38%),
+      radial-gradient(circle at 88% 85%, #FFE2C4 0, transparent 42%);
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+
+  /* 顶部 */
+  .hero{padding:30px 26px 26px;text-align:center;position:relative;overflow:hidden}
+  .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 22px rgba(160,100,50,.25);display:block;margin:0 auto 14px}
+  h1{font-size:30px;letter-spacing:2px}
+  .en{color:var(--sub);font-size:14px;letter-spacing:3px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .chip{background:var(--main-soft);color:#9A5B2C;border-radius:999px;padding:5px 14px;font-size:14px}
+  .chip.live{background:var(--main);color:#fff;font-weight:600}
+  .gradebox{margin-top:18px;background:#FFFBF5;border:1px dashed var(--line);border-radius:16px;padding:14px 16px}
+  .grade-line{font-size:17px;font-weight:600}
+  .grade-line b{color:var(--main);font-size:22px;margin:0 4px}
+  .grade-sub{font-size:13px;color:var(--sub);margin-top:4px}
+  .bar{height:10px;background:#F3E7D8;border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--main));border-radius:999px;transition:width .8s ease}
+
+  /* 标题 */
+  h2{font-size:20px;margin:34px 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--main)}
+
+  /* 自我介绍 */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .item{padding:18px 18px 16px}
+  .item h3{font-size:17px;margin-bottom:6px}
+  .item p{font-size:14px;color:var(--sub)}
+  .emoji{font-size:26px;display:block;margin-bottom:6px}
+
+  /* 技能条 */
+  .skills{padding:20px 22px}
+  .skill{display:flex;align-items:center;gap:12px;margin:10px 0}
+  .skill span.name{width:96px;font-size:14px;flex:none}
+  .skill .track{flex:1;height:12px;background:#F3E7D8;border-radius:999px;overflow:hidden}
+  .skill .track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--main))}
+  .skill .track i.low{background:linear-gradient(90deg,#C9D6C3,var(--green))}
+  .skill span.val{width:42px;text-align:right;font-size:13px;color:var(--sub);flex:none}
+
+  /* 学年表 */
+  .timeline{padding:20px 22px}
+  .year{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;font-size:15px}
+  .year .dot{width:12px;height:12px;border-radius:50%;background:#E6D7C5;flex:none}
+  .year .txt{flex:1}
+  .year .tag{font-size:12px;color:var(--sub)}
+  .year.now{background:var(--main-soft)}
+  .year.now .dot{background:var(--main);box-shadow:0 0 0 5px rgba(200,125,75,.2)}
+  .year.now .tag{color:var(--main);font-weight:600}
+  .year.done .txt{color:var(--sub)}
+
+  /* 结尾 */
+  .ending{margin-top:34px;padding:34px 24px;text-align:center;background:linear-gradient(135deg,#FFF1DE,#FFE3C2);border:none}
+  .ending p{font-size:24px;font-weight:700;letter-spacing:2px;color:#8A4E22}
+  .ending small{display:block;margin-top:10px;color:var(--sub);font-size:13px;letter-spacing:1px}
+  .btn{margin-top:18px;border:none;background:var(--main);color:#fff;font-size:15px;padding:10px 22px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(200,125,75,.3);transition:transform .15s}
+  .btn:active{transform:scale(.95)}
+  .meow{margin-top:10px;font-size:14px;color:#9A5B2C;min-height:22px}
+  footer{text-align:center;color:#B7A698;font-size:12px;margin-top:22px}
+
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:26px}
+    .ending p{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 顶部 ===== -->
+  <section class="card hero">
+    <svg class="avatar" viewBox="0 0 200 200" role="img" aria-label="狸花猫头像">
+      <circle cx="100" cy="100" r="100" fill="#FCE9CF"/>
+      <path d="M45 80 L34 30 L84 56 Z" fill="#8B6B4F"/>
+      <path d="M155 80 L166 30 L116 56 Z" fill="#8B6B4F"/>
+      <path d="M51 72 L44 43 L72 58 Z" fill="#F4B8A8"/>
+      <path d="M149 72 L156 43 L128 58 Z" fill="#F4B8A8"/>
+      <ellipse cx="100" cy="108" rx="68" ry="58" fill="#A98463"/>
+      <ellipse cx="100" cy="130" rx="40" ry="27" fill="#F2E2CE"/>
+      <path d="M100 54 v22 M84 58 l4 18 M116 58 l-4 18" stroke="#5E4633" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M36 100 h14 M38 114 h12 M150 100 h14 M150 114 h12" stroke="#5E4633" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="76" cy="104" rx="11" ry="13" fill="#3B2F2A"/>
+      <ellipse cx="124" cy="104" rx="11" ry="13" fill="#3B2F2A"/>
+      <circle cx="80" cy="99" r="4" fill="#fff"/>
+      <circle cx="128" cy="99" r="4" fill="#fff"/>
+      <path d="M94 120 h12 l-6 7 z" fill="#E58B7C"/>
+      <path d="M100 127 q-8 8 -16 2 M100 127 q8 8 16 2" stroke="#5E4633" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M60 126 h-28 M60 134 h-26 M140 126 h28 M140 134 h26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="62" cy="122" rx="9" ry="5" fill="#F4A9A0" opacity=".7"/>
+      <ellipse cx="138" cy="122" rx="9" ry="5" fill="#F4A9A0" opacity=".7"/>
+    </svg>
+    <h1>狸花猫</h1>
+    <div class="en">LI HUA MAO</div>
+    <div class="chips">
+      <span class="chip">🐱 品种：狸花猫</span>
+      <span class="chip">📍 国际庄 · 某公立东校区</span>
+      <span class="chip live" id="gradeChip">加载中…</span>
+    </div>
+    <div class="gradebox">
+      <div class="grade-line">现在是<b id="gradeName">—</b>学生</div>
+      <div class="grade-sub" id="gradeSub">—</div>
+      <div class="bar"><i id="yearBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== 自我介绍 ===== -->
+  <h2>关于本喵</h2>
+  <div class="grid">
+    <div class="card item">
+      <span class="emoji">😿</span>
+      <h3>干啥啥不会</h3>
+      <p>问啥啥不懂，学啥啥不精。唯一的特长是遇到问题先躺一会儿，等它自己过去。</p>
+    </div>
+    <div class="card item">
+      <span class="emoji">🍚</span>
+      <h3>吃饭第一名</h3>
+      <p>下课铃一响，本喵永远第一个冲出教室。干饭速度全年级领先，食堂阿姨都认识我。</p>
+    </div>
+    <div class="card item">
+      <span class="emoji">📉</span>
+      <h3>考试成绩拉的不行</h3>
+      <p>成绩单发下来那一刻，心跳比跑八百米还快。排名稳定得很——稳定在后面那一片。</p>
+    </div>
+    <div class="card item">
+      <span class="emoji">📱</span>
+      <h3>天天玩手机</h3>
+      <p>白天上课偷偷刷，晚上被窝里继续刷。手机电量见底的速度，比我的学习进度快多了。</p>
+    </div>
+  </div>
+
+  <!-- ===== 技能点 ===== -->
+  <h2>技能点（点歪了）</h2>
+  <div class="card skills">
+    <div class="skill"><span class="name">干饭速度</span><div class="track"><i style="width:99%"></i></div><span class="val">满级</span></div>
+    <div class="skill"><span class="name">手机续航</span><div class="track"><i style="width:95%"></i></div><span class="val">MAX</span></div>
+    <div class="skill"><span class="name">起床速度</span><div class="track"><i class="low" style="width:12%"></i></div><span class="val">12%</span></div>
+    <div class="skill"><span class="name">写作业</span><div class="track"><i class="low" style="width:8%"></i></div><span class="val">8%</span></div>
+    <div class="skill"><span class="name">考试发挥</span><div class="track"><i class="low" style="width:5%"></i></div><span class="val">5%</span></div>
+  </div>
+
+  <!-- ===== 学年表 ===== -->
+  <h2>喵生进度</h2>
+  <div class="card timeline" id="timeline"></div>
+
+  <!-- ===== 结尾 ===== -->
+  <section class="card ending">
+    <p>咸鱼也要有梦想，喵喵喵</p>
+    <small>—— 一只还在努力翻身的狸花猫</small>
+    <button class="btn" id="meowBtn">摸摸本喵 🐾</button>
+    <div class="meow" id="meowText"></div>
+  </section>
+
+  <footer>更新时间：<span id="now"></span> · 页面由浏览器自动计算年级</footer>
+</div>
+
+<script>
+(function(){
+  // 学年规则：2026.9–2027.9 高一，2027.9–2028.9 高二，2028.9–2029.9 高三，之后显示“待修改”
+  var BASE_YEAR = 2026;               // 高一所在学年的起始年份
+  var names = ['高一','高二','高三'];
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  var schoolStartYear = (m >= 9) ? y : y - 1;   // 当前学年的起始年份
+  var idx = schoolStartYear - BASE_YEAR;        // 0=高一 1=高二 2=高三
+  var gradeName = (idx >= 0 && idx <= 2) ? names[idx] : '待修改';
+  var term = (m >= 9 || m <= 1) ? '上学期' : '下学期';
+
+  document.getElementById('gradeName').textContent = gradeName;
+  document.getElementById('gradeChip').textContent = (idx >= 0 && idx <= 2) ? ('🎓 ' + gradeName + ' · ' + term) : '🎓 年级：待修改';
+
+  // 学年时间范围与进度
+  var start = new Date(schoolStartYear, 8, 1);          // 9月1日
+  var end = new Date(schoolStartYear + 1, 8, 1);        // 次年9月1日
+  var pct = Math.min(100, Math.max(0, (now - start) / (end - start) * 100));
+  var subText = '';
+  if (idx >= 0 && idx <= 2) {
+    subText = '学年：' + schoolStartYear + '.9 – ' + (schoolStartYear + 1) + '.9 · ' + term + ' · 本学年已过 ' + pct.toFixed(1) + '%';
+    var gaokao = new Date(BASE_YEAR + 3, 5, 7);         // 高三结束后 6月7日
+    var days = Math.ceil((gaokao - now) / 86400000);
+    if (days > 0) subText += ' · 距高考还有 ' + days + ' 天';
+  } else if (idx < 0) {
+    subText = '还没到入学时间，先躺一会儿';
+  } else {
+    subText = '已经不是高中生了，年级信息待修改';
+  }
+  document.getElementById('gradeSub').textContent = subText;
+  setTimeout(function(){ document.getElementById('yearBar').style.width = pct.toFixed(1) + '%'; }, 120);
+
+  // 学年表
+  var rows = [
+    {n:'高一', t:'2026.9 – 2027.9'},
+    {n:'高二', t:'2027.9 – 2028.9'},
+    {n:'高三', t:'2028.9 – 2029.9'},
+    {n:'大学', t:'2029.9 起 · 待修改'}
+  ];
+  var html = '';
+  for (var i = 0; i < rows.length; i++) {
+    var cls = 'year', tag = rows[i].t;
+    if (i < 3) {
+      if (i === idx) { cls += ' now'; tag = '进行中 · ' + rows[i].t; }
+      else if (i < idx) { cls += ' done'; tag = '已过 · ' + rows[i].t; }
+    } else if (idx >= 3) { cls += ' now'; }
+    html += '<div class="' + cls + '"><span class="dot"></span><span class="txt">' + rows[i].n + '</span><span class="tag">' + tag + '</span></div>';
+  }
+  document.getElementById('timeline').innerHTML = html;
+
+  document.getElementById('now').textContent = y + '年' + m + '月' + d + '日';
+
+  // 摸摸本喵
+  var lines = ['喵～（翻了个身）','喵喵！（把手机藏起来了）','嗷呜～干饭时间到了吗？','呼噜呼噜……别摸头','喵？（作业写完了吗）','喵喵喵，咸鱼也要有梦想！'];
+  var n = 0;
+  document.getElementById('meowBtn').addEventListener('click', function(){
+    document.getElementById('meowText').textContent = lines[n % lines.length];
+    n++;
+  });
+})();
+</script>
+</body>
+</html>
