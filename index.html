@@ -71,6 +71,25 @@
   .skill .track i.low{background:linear-gradient(90deg,#C9D6C3,var(--green))}
   .skill span.val{width:42px;text-align:right;font-size:13px;color:var(--sub);flex:none}
 
+  /* 成绩单 */
+  .grades{padding:20px 22px}
+  .g-sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .g-sum span{background:var(--main-soft);color:#9A5B2C;border-radius:999px;padding:5px 14px;font-size:14px}
+  .g-sum span b{font-size:16px}
+  .g-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+  .g-name{width:44px;font-size:14px;flex:none}
+  .g-track{position:relative;flex:1 1 180px;height:14px;background:#F3E7D8;border-radius:999px;overflow:hidden}
+  .g-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F0A08C,#E07A66)}
+  .g-track i.ok{background:linear-gradient(90deg,var(--accent),var(--main))}
+  .g-track em{position:absolute;top:0;bottom:0;left:60%;width:2px;background:#3B2F2A;opacity:.45}
+  .g-score{width:74px;text-align:right;font-size:14px;flex:none}
+  .g-rank{width:74px;text-align:right;font-size:12px;color:var(--sub);flex:none}
+  .g-flag{width:52px;text-align:center;font-size:12px;border-radius:999px;padding:2px 0;flex:none}
+  .g-flag.bad{background:#FBE3DE;color:#C4543F}
+  .g-flag.good{background:#E3F0E0;color:#4E8A4A}
+  .g-note{font-size:12px;color:var(--sub);margin-top:12px}
+  .g-legend{display:inline-block;width:10px;height:10px;border-radius:2px;background:#3B2F2A;opacity:.45;vertical-align:-1px;margin-right:4px}
+
   /* 学年表 */
   .timeline{padding:20px 22px}
   .year{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;font-size:15px}
@@ -95,6 +114,12 @@
     .grid{grid-template-columns:1fr}
     h1{font-size:26px}
     .ending p{font-size:20px}
+    .g-row{flex-wrap:nowrap;gap:6px}
+    .g-name{width:34px;font-size:13px}
+    .g-score{width:62px;font-size:13px}
+    .g-rank{width:54px;font-size:11px}
+    .g-flag{width:46px;font-size:11px}
+    .g-track{flex:1 1 auto;min-width:40px}
   }
 </style>
 </head>
@@ -130,6 +155,7 @@
       <span class="chip">📍 国际庄 · 某公立东校区</span>
       <span class="chip">⚖️ 180 斤</span>
       <span class="chip">💻 Ubuntu 用户</span>
+      <span class="chip">🧪 选科：物化地</span>
       <span class="chip live" id="gradeChip">加载中…</span>
     </div>
     <div class="gradebox">
@@ -155,7 +181,7 @@
     <div class="card item">
       <span class="emoji">📉</span>
       <h3>考试成绩拉的不行</h3>
-      <p>成绩单发下来那一刻，心跳比跑八百米还快。排名稳定得很——稳定在后面那一片。</p>
+      <p>成绩单发下来那一刻，心跳比跑八百米还快。排名稳定得很——稳定在后面那一片。下方有真实成绩单为证。</p>
     </div>
     <div class="card item">
       <span class="emoji">📱</span>
@@ -177,6 +203,60 @@
       <h3>代码一行不会，全靠 AI 撑面子</h3>
       <p>一行代码都写不出来，全靠 AI 在前面顶着。别人以为我是技术大佬，其实我只是个负责按回车的人——这个网站也是 AI 写的。</p>
     </div>
+  </div>
+
+  <!-- ===== 成绩单 ===== -->
+  <h2>成绩单（真实版）</h2>
+  <div class="card grades">
+    <div class="g-sum">
+      <span>总分 <b>435</b> / 750</span>
+      <span>校次 <b>138</b>（物理方向约 250+ 人）</span>
+      <span>班次 <b>18</b></span>
+      <span>六科里 <b>4</b> 科不及格</span>
+    </div>
+    <div class="g-row">
+      <span class="g-name">语文</span>
+      <div class="g-track"><i style="width:59.3%"></i><em></em></div>
+      <span class="g-score">89 / 150</span>
+      <span class="g-rank">校次 258</span>
+      <span class="g-flag bad">不及格</span>
+    </div>
+    <div class="g-row">
+      <span class="g-name">数学</span>
+      <div class="g-track"><i style="width:52.7%"></i><em></em></div>
+      <span class="g-score">79 / 150</span>
+      <span class="g-rank">校次 72</span>
+      <span class="g-flag bad">不及格</span>
+    </div>
+    <div class="g-row">
+      <span class="g-name">英语</span>
+      <div class="g-track"><i class="ok" style="width:62.7%"></i><em></em></div>
+      <span class="g-score">94 / 150</span>
+      <span class="g-rank">校次 185</span>
+      <span class="g-flag good">及格</span>
+    </div>
+    <div class="g-row">
+      <span class="g-name">物理</span>
+      <div class="g-track"><i style="width:50%"></i><em></em></div>
+      <span class="g-score">50 / 100</span>
+      <span class="g-rank">校次 77</span>
+      <span class="g-flag bad">不及格</span>
+    </div>
+    <div class="g-row">
+      <span class="g-name">化学</span>
+      <div class="g-track"><i style="width:50%"></i><em></em></div>
+      <span class="g-score">50 / 100</span>
+      <span class="g-rank">校次 209</span>
+      <span class="g-flag bad">不及格</span>
+    </div>
+    <div class="g-row">
+      <span class="g-name">地理</span>
+      <div class="g-track"><i class="ok" style="width:73%"></i><em></em></div>
+      <span class="g-score">73 / 100</span>
+      <span class="g-rank">校次 23</span>
+      <span class="g-flag good">及格</span>
+    </div>
+    <p class="g-note"><i class="g-legend"></i>竖线是 60% 及格线。语数英满分 150，其他满分 100；语文差 1 分及格，数学、物理、化学都没到一半。</p>
   </div>
 
   <!-- ===== 技能点 ===== -->
