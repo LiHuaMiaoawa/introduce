@@ -78,7 +78,7 @@
   .g-sum span b{font-size:16px}
   .g-row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
   .g-name{width:44px;font-size:14px;flex:none}
-  .g-track{position:relative;flex:1 1 180px;height:14px;background:#F3E7D8;border-radius:999px;overflow:hidden}
+  .g-track{position:relative;flex:1 1 180px;height:14px;background:#F3E7D8;border-radius:999px}
   .g-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F0A08C,#E07A66)}
   .g-track i.ok{background:linear-gradient(90deg,var(--accent),var(--main))}
   .g-track em{position:absolute;top:0;bottom:0;left:60%;width:2px;background:#3B2F2A;opacity:.45}
@@ -87,6 +87,12 @@
   .g-flag{width:52px;text-align:center;font-size:12px;border-radius:999px;padding:2px 0;flex:none}
   .g-flag.bad{background:#FBE3DE;color:#C4543F}
   .g-flag.good{background:#E3F0E0;color:#4E8A4A}
+  .g-row.fail{margin:20px 0}
+  .g-stamp{position:absolute;right:4px;top:50%;transform:translateY(-50%) rotate(-13deg);border:3px solid #D23B26;color:#D23B26;font-weight:800;font-size:16px;letter-spacing:3px;line-height:1.5;padding:0 9px;border-radius:6px;background:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1.5px rgba(210,59,38,.35);white-space:nowrap;pointer-events:none}
+  .g-self{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+  .g-self h3{font-size:15px;margin-bottom:8px}
+  .g-self li{list-style:none;display:flex;gap:10px;font-size:14px;color:var(--sub);margin:9px 0}
+  .g-self li b{flex:none;width:44px;color:var(--ink)}
   .g-note{font-size:12px;color:var(--sub);margin-top:12px}
   .g-legend{display:inline-block;width:10px;height:10px;border-radius:2px;background:#3B2F2A;opacity:.45;vertical-align:-1px;margin-right:4px}
 
@@ -214,19 +220,17 @@
       <span>班次 <b>18</b></span>
       <span>六科里 <b>4</b> 科不及格</span>
     </div>
-    <div class="g-row">
+    <div class="g-row fail">
       <span class="g-name">语文</span>
-      <div class="g-track"><i style="width:59.3%"></i><em></em></div>
+      <div class="g-track"><i style="width:59.3%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">89 / 150</span>
       <span class="g-rank">校次 258</span>
-      <span class="g-flag bad">不及格</span>
     </div>
-    <div class="g-row">
+    <div class="g-row fail">
       <span class="g-name">数学</span>
-      <div class="g-track"><i style="width:52.7%"></i><em></em></div>
+      <div class="g-track"><i style="width:52.7%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">79 / 150</span>
       <span class="g-rank">校次 72</span>
-      <span class="g-flag bad">不及格</span>
     </div>
     <div class="g-row">
       <span class="g-name">英语</span>
@@ -235,19 +239,17 @@
       <span class="g-rank">校次 185</span>
       <span class="g-flag good">及格</span>
     </div>
-    <div class="g-row">
+    <div class="g-row fail">
       <span class="g-name">物理</span>
-      <div class="g-track"><i style="width:50%"></i><em></em></div>
+      <div class="g-track"><i style="width:50%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">50 / 100</span>
       <span class="g-rank">校次 77</span>
-      <span class="g-flag bad">不及格</span>
     </div>
-    <div class="g-row">
+    <div class="g-row fail">
       <span class="g-name">化学</span>
-      <div class="g-track"><i style="width:50%"></i><em></em></div>
+      <div class="g-track"><i style="width:50%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">50 / 100</span>
       <span class="g-rank">校次 209</span>
-      <span class="g-flag bad">不及格</span>
     </div>
     <div class="g-row">
       <span class="g-name">地理</span>
@@ -255,6 +257,17 @@
       <span class="g-score">73 / 100</span>
       <span class="g-rank">校次 23</span>
       <span class="g-flag good">及格</span>
+    </div>
+    <div class="g-self">
+      <h3>各科自评（真实感受）</h3>
+      <ul>
+        <li><b>语文</b><span>差 1 分及格，四舍五入能不能算我及格？阅读理解全靠蒙，作文永远写不完最后一段。</span></li>
+        <li><b>数学</b><span>选择题蒙对了一半，大题写了个“解”字就再没下文。函数和我的关系，仅限于名字里有个“数”。</span></li>
+        <li><b>英语</b><span>唯一及格的主科。单词背了就忘，全靠语感——就是那种连蒙带猜的语感。</span></li>
+        <li><b>物理</b><span>受力分析分析的是我自己为什么这么重。公式背过三遍，考试一个都没想起来。</span></li>
+        <li><b>化学</b><span>元素周期表背到第三行就断了。实验题写得最顺的两个字是“加热”。</span></li>
+        <li><b>地理</b><span>全靠生活常识撑着，比如我知道国际庄在河北。</span></li>
+      </ul>
     </div>
     <p class="g-note"><i class="g-legend"></i>竖线是 60% 及格线。语数英满分 150，其他满分 100；语文差 1 分及格，数学、物理、化学都没到一半。</p>
   </div>
