@@ -84,6 +84,7 @@
   .g-track em{position:absolute;top:0;bottom:0;left:60%;width:2px;background:#3B2F2A;opacity:.45}
   .g-score{width:74px;text-align:right;font-size:14px;flex:none}
   .g-rank{width:74px;text-align:right;font-size:12px;color:var(--sub);flex:none}
+  .g-rank small{display:block;font-size:11px;opacity:.85}
   .g-flag{width:52px;text-align:center;font-size:12px;border-radius:999px;padding:2px 0;flex:none}
   .g-flag.bad{background:#FBE3DE;color:#C4543F}
   .g-flag.good{background:#E3F0E0;color:#4E8A4A}
@@ -123,7 +124,8 @@
     .g-row{flex-wrap:nowrap;gap:6px}
     .g-name{width:34px;font-size:13px}
     .g-score{width:62px;font-size:13px}
-    .g-rank{width:54px;font-size:11px}
+    .g-rank{width:56px;font-size:11px}
+    .g-rank small{font-size:10px}
     .g-flag{width:46px;font-size:11px}
     .g-track{flex:1 1 auto;min-width:40px}
   }
@@ -162,6 +164,7 @@
       <span class="chip">⚖️ 180 斤</span>
       <span class="chip">💻 Ubuntu 用户</span>
       <span class="chip">🧪 选科：物化地</span>
+      <span class="chip">🤒 体弱多病</span>
       <span class="chip live" id="gradeChip">加载中…</span>
     </div>
     <div class="gradebox">
@@ -205,6 +208,11 @@
       <p>电脑系统装的是 Ubuntu，开机就是黑乎乎的终端。折腾系统一晚上，正事一件没干。</p>
     </div>
     <div class="card item wide">
+      <span class="emoji">🤒</span>
+      <h3>体弱多病</h3>
+      <p>三天两头发烧，免疫力约等于零。别人周五是跟着队伍一起离校，本喵是自己拿着假条提前回家的那个。</p>
+    </div>
+    <div class="card item wide">
       <span class="emoji">🤖</span>
       <h3>代码一行不会，全靠 AI 撑面子</h3>
       <p>一行代码都写不出来，全靠 AI 在前面顶着。别人以为我是技术大佬，其实我只是个负责按回车的人——这个网站也是 AI 写的。</p>
@@ -224,49 +232,49 @@
       <span class="g-name">语文</span>
       <div class="g-track"><i style="width:59.3%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">89 / 150</span>
-      <span class="g-rank">校次 258</span>
+      <span class="g-rank">校次 258<small>班均 98.94</small></span>
     </div>
     <div class="g-row fail">
       <span class="g-name">数学</span>
       <div class="g-track"><i style="width:52.7%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">79 / 150</span>
-      <span class="g-rank">校次 72</span>
+      <span class="g-rank">校次 72<small>班均 66.64</small></span>
     </div>
     <div class="g-row">
       <span class="g-name">英语</span>
       <div class="g-track"><i class="ok" style="width:62.7%"></i><em></em></div>
       <span class="g-score">94 / 150</span>
-      <span class="g-rank">校次 185</span>
+      <span class="g-rank">校次 185<small>班均 96.72</small></span>
       <span class="g-flag good">及格</span>
     </div>
     <div class="g-row fail">
       <span class="g-name">物理</span>
       <div class="g-track"><i style="width:50%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">50 / 100</span>
-      <span class="g-rank">校次 77</span>
+      <span class="g-rank">校次 77<small>班均 42.29</small></span>
     </div>
     <div class="g-row fail">
       <span class="g-name">化学</span>
       <div class="g-track"><i style="width:50%"></i><em></em><span class="g-stamp">不及格</span></div>
       <span class="g-score">50 / 100</span>
-      <span class="g-rank">校次 209</span>
+      <span class="g-rank">校次 209<small>班均 58.72</small></span>
     </div>
     <div class="g-row">
       <span class="g-name">地理</span>
       <div class="g-track"><i class="ok" style="width:73%"></i><em></em></div>
       <span class="g-score">73 / 100</span>
-      <span class="g-rank">校次 23</span>
+      <span class="g-rank">校次 23<small>班均 72</small></span>
       <span class="g-flag good">及格</span>
     </div>
     <div class="g-self">
-      <h3>各科自评（真实感受）</h3>
+      <h3>各科自评（按试卷逐题核对）</h3>
       <ul>
-        <li><b>语文</b><span>差 1 分及格，四舍五入能不能算我及格？阅读理解全靠蒙，作文永远写不完最后一段。</span></li>
-        <li><b>数学</b><span>选择题蒙对了一半，大题写了个“解”字就再没下文。函数和我的关系，仅限于名字里有个“数”。</span></li>
-        <li><b>英语</b><span>唯一及格的主科。单词背了就忘，全靠语感——就是那种连蒙带猜的语感。</span></li>
-        <li><b>物理</b><span>受力分析分析的是我自己为什么这么重。公式背过三遍，考试一个都没想起来。</span></li>
-        <li><b>化学</b><span>元素周期表背到第三行就断了。实验题写得最顺的两个字是“加热”。</span></li>
-        <li><b>地理</b><span>全靠生活常识撑着，比如我知道国际庄在河北。</span></li>
+        <li><b>语文</b><span>25 道题只有 2 道全对。信息类阅读错 2 道，文学类阅读两道选择题全错，文言文断句和词语解说也错；字形读音、词类活用、文言句式、实词解释四道基础题一分没拿。作文 44/60。班级平均 98.94，我 89，低于平均。</span></li>
+        <li><b>数学</b><span>前 7 道单选全对，之后就不行了：3 道多选全错，函数零点、方程三根两道填空 0 分。解答题里函数解析式、基本不等式两道 0 分，奇函数那题只拿 2 分。班级平均 66.64，我 79，高出来的那部分是前 7 题给的。</span></li>
+        <li><b>英语</b><span>听力错 3 道，阅读 C、D 两篇只拿到一半分，七选五对一半，完形填空 15 题拿 7 分，后面 20 道单词变形和句子题错了 10 道，写作 14 分。班级平均 96.72，我 94——最拿得出手的一科，也只是略低于平均。</span></li>
+        <li><b>物理</b><span>单选 7 道错 2 道（圆环斜面、抽桌布），多选 3 道错 2 道。实验题 14 分只拿 3 分，三道计算题合计只拿 1 分。班级平均 42.29，我 50，分数基本都来自选择题。</span></li>
+        <li><b>化学</b><span>单选 15 道错 6 道（离子方程式、腐蚀液、沉淀图像、物质推断、气体体积比、纯度计算）。三道大题 40 分只拿 14 分。班级平均 58.72，我 50，低于平均，是这次最拉的一科。</span></li>
+        <li><b>地理</b><span>选择题 30 道错了 5 组（阶地、探空气球、遮阳天幕、海雾、热力环流），两道综合题 25 分只拿 13 分。班级平均 72，我 73，和平均线贴在一起。</span></li>
       </ul>
     </div>
     <p class="g-note"><i class="g-legend"></i>竖线是 60% 及格线。语数英满分 150，其他满分 100；语文差 1 分及格，数学、物理、化学都没到一半。</p>
